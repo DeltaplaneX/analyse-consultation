@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse de Consultation</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">
+      Analyse Consultation
+      <small>CDC vs Reponse technique</small>
+    </div>
+    <div class="nav-section">Analyse</div>
+    <div class="nav-item active" data-page="upload">Nouvelle analyse</div>
+    <div class="nav-item" data-page="synthese" style="opacity:.4">Synthese</div>
+    <div class="nav-item" data-page="ecarts" style="opacity:.4">Ecarts</div>
+    <div class="nav-item" data-page="conformites" style="opacity:.4">Conformites</div>
+    <div class="nav-section">References</div>
+    <div class="nav-item" data-page="documents" style="opacity:.4">Documents</div>
+    <div class="nav-item" data-page="bases" style="opacity:.4">Bases documentaires</div>
+    <div class="nav-item" data-page="prix" style="opacity:.4">Analyse financiere</div>
+    <div class="confidential">CONFIDENTIEL<br>100% navigateur<br>Aucune donnee transmise</div>
+  </aside>
+  <main id="main-content"></main>
+</div>
+<script src="lib/mammoth.browser.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script src="lib/docx.umd.min.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script type="module">
+  import * as pdfjsLib from './lib/pdf.min.mjs';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.mjs';
+  window.pdfjsLib = pdfjsLib;
+
+  // Charger les autres scripts apres pdf.js
+  const scripts = [
+    'js/extractor.js', 'js/analyzer.js', 'js/ai-provider.js',
+    'js/report-pdf.js', 'js/report-docx.js', 'js/report-xlsx.js', 'js/app.js'
+  ];
+  for (const src of scripts) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.body.appendChild(s);
+    });
+  }
+</script>
+</body>
+</html>

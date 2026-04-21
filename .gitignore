@@ -1,0 +1,11 @@
+node_modules/
+uploads/
+*.pdf
+*.docx
+*.xlsx
+test-*.png
+.playwright-mcp/
+package-lock.json
+*.log
+.DS_Store
+Thumbs.db
